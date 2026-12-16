@@ -13,6 +13,7 @@ project:
   venue: Nucleus
   toc:
     - file: index.md
+    - file: all-devnotes.md
     - file: collections-core.md
     - file: collections-devcell-node-chicago.md
     - file: collections-devcell-node-london.md

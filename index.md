@@ -27,130 +27,15 @@ If you work on synthetic cells or related systems, or build with the Nucleus pla
 # Latest
 :::{cn:articles}
 :venue: bnext-devnotes
-:collection: nucleus-core
-:layout: cards
+:layout: masonry
 :show-thumbnails: true
 :show-date: true
 :show-kind: true
+:show-doi: true
 :limit: 10
 :::
 
-# Collections
-Nucleus Developer Notes hosts several collections of DevNotes that represent contributions from across the Nucleus Developer Ecosystem.
-
-## Core
-
-DevNotes from the Core development team at b.next.
-
-:::{cn:articles}
-:venue: bnext-devnotes
-:collection: nucleus-core
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 1
-:::
-
-:::{admonition} See all ***Core*** DevNotes [here](collections-core.md)
-:class: tip
-:icon: false
-:::
-
-***
-
-## Developer Cells
-
-DevNotes from the Developer Cell Network, a group of multi-team nodes building shared capacities for engineering synthetic cells at scale.
-
-### Node: Chicago
-
-Developer Notes from the Chicago Node.
-
-:::{cn:articles}
-:venue: bnext-devnotes
-:collection: devcells-node-chicago
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 1
-:::
-
-
-:::{admonition} See all ***Node: Chicago*** DevNotes [here](collections-devcell-node-chicago.md)
-:class: tip
-:icon: false
-:::
-
-### Node: London
-
-Developer Notes from the London Node.
-
-:::{cn:articles}
-:venue: bnext-devnotes
-:collection: devcells-node-london
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 1
-:::
-
-:::{admonition} See all ***Node: London*** DevNotes [here](collections-devcell-node-london.md)
-:class: tip
-:icon: false
-:::
-
-***
-
-## Community
-
-Community Developer Notes are independent contributions from across the Nucleus Developer Community.
-
-:::{cn:articles}
-:venue: bnext-devnotes
-:collection: nucleus-contrib
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 1
-:::
-
-:::{admonition} See all ***Community*** DevNotes [here](collections-contrib.md)
-:class: tip
-:icon: false
-:::
-
-## Workshops and Courses
-
-DevNotes from workshops and courses that build on and contribute back to Nucleus
-
-:::{cn:articles}
-:venue: bnext-devnotes
-:collection: workshops-and-courses
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 1
-:::
-
-:::{admonition} See all ***Workshop and Course*** DevNotes [here](collections-workshops-and-courses.md)
-:class: tip
-:icon: false
-:::
-
-## AI Scientist
-
-AI Scientist DevNotes are developed with an AI Scientist in the loop.
-
-:::{cn:articles}
-:venue: bnext-devnotes
-:collection: ai-scientist-pinned
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 1
-:::
-
-:::{admonition} See all ***AI Scientist*** DevNotes [here](collections-ai-scientist.md)
+:::{admonition} See all DevNotes [here](all-devnotes.md)
 :class: tip
 :icon: false
 :::
