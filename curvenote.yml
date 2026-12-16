@@ -24,10 +24,9 @@ project:
       # hidden: true
     - file: devstudio.md
     - file: graph.md
-    - file: validation.md
-    - file: home-test.md
   plugins:
     - lorem.mjs
+    - nucleus-badges.mjs
 site:
   title: Nucleus Developer Notes
   nav:

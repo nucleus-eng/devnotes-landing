@@ -16,17 +16,26 @@ site:
 Build synthetic cells that work
 :::
 
-Developer Notes (DevNotes) document how synthetic cell work gets done: the protocols, code, data, and decisions behind a result. Each DevNote centers on a single result or insight, and together they form the working record of a project as it develops. DevNotes are built on Jupyter Notebooks, so code, data, and other files sit alongside the text. The full workflow travels as one package that others can rerun, adapt, and build on. DevNotes come from b.next’s Core Development Team, from residents and fellows at Nucleus Labs, and from developers across the wider community. New developments to the [Nucleus platform](https://docs.nucleus.engineering/) appear here first, before they are integrated.
+::::{div .col-screen-inset .border .rounded-lg .py-8 .px-8 .text-center .flex .flex-col .items-center}
+:::{nucleus-badges} Open Access, [CC-BY-4.0](https://docs.nucleus.engineering/about/license/)
+:::
 
-If you work on synthetic cells or related systems, or build with the Nucleus platform, we invite you to submit a DevNote. DevNotes are open access and open source, published under Nucleus terms. Each one is a direct contribution to the platform: the Core Development Team at b.next integrates results and insights that prove broadly useful into Nucleus.
+DevNotes let people across the Nucleus ecosystem:
 
+:::{div .text-left .inline-block}
+* share a result the moment it is ready, with the code and data to rerun it,
+* learn from how other teams are building synthetic cells, and
+* build directly on work that has already been proven out.
+:::
+::::
 
 <!-- :::{anywidget} https://devnotes-search.pages.dev/widget.mjs
 ::: -->
 
-# Latest
 :::{cn:articles}
 :venue: bnext-devnotes
+:title: Latest
+:wide: true
 :layout: masonry
 :show-thumbnails: true
 :show-date: true
@@ -35,7 +44,20 @@ If you work on synthetic cells or related systems, or build with the Nucleus pla
 :limit: 10
 :::
 
-:::{admonition} See all DevNotes [here](all-devnotes.md)
-:class: tip
-:icon: false
+DevNotes come from b.next's Core Development Team, from Nucleus Labs residents and fellows, and from the wider developer community. New [Nucleus platform](https://docs.nucleus.engineering/) developments appear here first. DevNotes are open access and open source. If you work on synthetic cells or with the Nucleus platform, [submit a DevNote](mailto:build@bnext.bio), the ones that prove broadly useful get integrated back into Nucleus.
+
+::::{grid} 1 1 2 2
+
+:::{card} See all DevNotes
+:link: all-devnotes.md
+:footer: View all →
+Browse the full archive, every published DevNote in one place.
 :::
+
+:::{card} See how DevNotes connect
+:link: graph.md
+:footer: Open the graph →
+Find yourself, and see who's working with whom.
+:::
+
+::::
