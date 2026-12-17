@@ -5,6 +5,26 @@ export default function ASTRenderer({ React }) {
   const NEUTRAL = '#595959';
   const HIDDEN_COLLECTIONS = new Set(['staging']);
 
+  // Devnotes under Node: Chicago and Node: London that were filed as living plans for work
+  // to come, meant to be updated as results arrived, but never were; the real results for
+  // this round of work were instead captured separately at DevStudio. Identified by hand
+  // (hand-drawn thumbnail, or named directly), since nothing in the public metadata marks
+  // a devnote as a plan rather than a result.
+  const PLANNING_DEVNOTES = new Set([
+    '019b1405-099d-751a-91e2-ca0e74fe28ea', // Photopatterned Hydrogels with DevCells
+    '019b140b-4888-74fd-b8c9-c2b79a64601e', // Validation of colorimetric reporter sensors in Nucleus Cytosol
+    '019b1403-263a-7083-b08e-bc84bdc31b95', // Colorimetric Sensing Module Development Plan
+    '019b1405-fc5c-7460-9f92-eb8d37409eb1', // Environmentally Responsive Materials via Integration of DevCells
+    '019b1404-556d-79d2-80db-c0b78eb8e5e8', // Matrix Design for Stable Liposomes and Efficient Cell-Free Protein Synthesis
+    '019b1403-d5f0-7493-8798-43e474b9e49f', // In Vitro Reporter Validation
+    '019b1403-d9f6-7e25-9f77-21bbc4bd2998', // Module Development Plan: DevCell-based pH sensor
+    '019b1410-b907-7bd1-b1c2-2325489a3c36', // Diffusion Kinetics
+    '019c0e3e-8523-76e9-92a0-7b9ede31b9ca', // Bioprinting Synthetic Cells Within a Hydrogel Matrix
+    '019b1403-bfd4-7694-820f-9e9f0e732e13', // LacZ/XylE colour change module
+    '019b1403-e941-7d0d-a147-1fe086617dad', // Hydrogel-Embedded GUV Developer Cells
+    '019b13f8-9a25-7553-a88d-fa4f19790d13', // Quorum Sensing Polymersome
+  ]);
+
   // Maps a work's `key` to its source folder in nucleus-eng/nucleus-devnote-archive-1,
   // built by matching each devnote's curvenote.yml `project.id` against the public works API.
   // Not every devnote's source has been archived there, so lookups can come up empty.
@@ -183,6 +203,7 @@ export default function ASTRenderer({ React }) {
     const docsRefs = DOCS_INTEGRATION[work.id];
     const docsPrimary = docsRefs && (docsRefs.find((d) => d.title !== 'Nucleus') || docsRefs[0]);
     const docsMoreCount = docsRefs ? docsRefs.length - 1 : 0;
+    const isPlanning = PLANNING_DEVNOTES.has(work.id);
 
     return h(
       'a',
@@ -223,6 +244,26 @@ export default function ASTRenderer({ React }) {
             },
           },
           '✓ In Docs',
+        ),
+      isPlanning &&
+        h(
+          'div',
+          {
+            style: {
+              position: 'absolute',
+              top: '0.6rem',
+              left: '0.6rem',
+              zIndex: 2,
+              backgroundColor: 'rgba(89, 89, 89, 0.85)',
+              color: '#ffffff',
+              fontSize: '0.7rem',
+              fontWeight: 700,
+              padding: '0.25rem 0.6rem',
+              borderRadius: '999px',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.35)',
+            },
+          },
+          'Plan',
         ),
       thumbnail &&
         h('img', {
