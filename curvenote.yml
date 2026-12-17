@@ -27,6 +27,7 @@ project:
   plugins:
     - lorem.mjs
     - nucleus-badges.mjs
+    - nucleus-devnotes-filter.mjs
 site:
   title: Nucleus Developer Notes
   nav:
