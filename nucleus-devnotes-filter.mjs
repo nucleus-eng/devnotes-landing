@@ -10,6 +10,10 @@ const devnotesFilterDirective = {
       type: Number,
       doc: 'The maximum number of works to fetch.',
     },
+    'show-filters': {
+      type: Boolean,
+      doc: 'Whether to show the collection filter chips. Defaults to true.',
+    },
   },
   run(data) {
     return [
@@ -17,6 +21,7 @@ const devnotesFilterDirective = {
         type: 'nucleusDevnotesFilter',
         venue: data.options?.venue || 'bnext-devnotes',
         limit: data.options?.limit || 200,
+        showFilters: data.options?.['show-filters'] !== false,
       },
     ];
   },

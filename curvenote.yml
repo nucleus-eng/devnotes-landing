@@ -21,7 +21,7 @@ project:
     - file: collections-workshops-and-courses.md
     - file: collections-ai-scientist.md
     - file: contribute.md
-      # hidden: true
+      hidden: true
     - file: devstudio.md
     - file: graph.md
   plugins:

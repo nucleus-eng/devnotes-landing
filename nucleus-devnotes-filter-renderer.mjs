@@ -290,9 +290,8 @@ export default function ASTRenderer({ React }) {
               marginTop: 'auto',
               paddingTop: '0.5rem',
               display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '0.5rem',
+              flexDirection: 'column',
+              gap: '0.4rem',
               fontSize: '0.8rem',
               opacity: 0.8,
             },
@@ -300,7 +299,7 @@ export default function ASTRenderer({ React }) {
           h('span', { style: { opacity: 0.75 } }, formatDate(work.date_published || work.date)),
           h(
             'span',
-            { style: { display: 'flex', alignItems: 'center', gap: '0.5rem' } },
+            { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.4rem' } },
             work.doi && h('span', { style: { fontSize: '0.7rem', opacity: 0.6 } }, `doi:${work.doi}`),
             h('span', { style: licenseBadgeStyle(licenseId) }, licenseId || 'CC-BY-4.0'),
             // Nucleus has no per-devnote field recording an additional CERN-OHL-P patent-rights
@@ -398,40 +397,46 @@ export default function ASTRenderer({ React }) {
     return h(
       'div',
       { className: 'not-prose col-screen-inset' },
-      h(
-        'div',
-        { style: { display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' } },
+      node.showFilters &&
         h(
-          'button',
-          {
-            style: selected === 'all' ? activeChipStyle : chipBaseStyle,
-            onClick: () => setSelected('all'),
-          },
-          `All (${works.length})`,
-        ),
-        ...collections.map((c) =>
+          'div',
+          { style: { display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' } },
           h(
             'button',
             {
-              key: c.slug,
-              style: selected === c.slug ? activeChipStyle : chipBaseStyle,
-              onClick: () => setSelected(c.slug),
+              style: selected === 'all' ? activeChipStyle : chipBaseStyle,
+              onClick: () => setSelected('all'),
             },
-            `${c.title} (${c.count})`,
+            `All (${works.length})`,
+          ),
+          ...collections.map((c) =>
+            h(
+              'button',
+              {
+                key: c.slug,
+                style: selected === c.slug ? activeChipStyle : chipBaseStyle,
+                onClick: () => setSelected(c.slug),
+              },
+              `${c.title} (${c.count})`,
+            ),
           ),
         ),
-      ),
       h(
         'div',
         {
           style: {
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
             gap: '1.5rem',
           },
         },
         filtered.map((w) =>
-          h(DevnoteCard, { key: w.id, work: w, licenseId: licenses[w.id] }),
+          h(
+            'div',
+            { key: w.id, style: { flex: '1 1 260px', maxWidth: '360px' } },
+            h(DevnoteCard, { work: w, licenseId: licenses[w.id] }),
+          ),
         ),
       ),
     );
