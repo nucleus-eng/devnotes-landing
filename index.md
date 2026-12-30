@@ -16,8 +16,12 @@ site:
 Build synthetic cells that work
 :::
 
-:::::{div .col-screen-inset .flex .justify-center}
-::::{div .w-full .max-w-xl}
+:::{nucleus-devnotes-numbers}
+:venue: bnext-devnotes
+:::
+
+:::::{div .col-screen-inset .flex .justify-center .px-4 .py-4}
+::::{div .w-full .max-w-md}
 :::{anywidget} https://devnotes-search.pages.dev/widget.mjs
 :::
 ::::

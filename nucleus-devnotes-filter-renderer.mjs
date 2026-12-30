@@ -442,7 +442,138 @@ export default function ASTRenderer({ React }) {
     );
   }
 
+  // ─── The numbers strip ───────────────────────────────────────────────────────────────
+
+  // Authors that are a workshop, a group, a company or an agent, not a person. Keep in
+  // step with GROUP in widgets/devnotes-network/src/graph.ts, so both pages count the
+  // same people.
+  const GROUP_AUTHOR =
+    /workshop|participants|working group|module|meeting|^igor$|^b\.next$|find ?what ?matters|^stemloop$/i;
+
+  // Affiliations whose first part (after any lab or department) isn't the institution's name.
+  const INSTITUTION_NAMES = {
+    'cellular engineering group': 'National Institute of Standards and Technology',
+    'cshl synthetic biology summer course': 'Cold Spring Harbor Laboratory',
+    'nucleus labs': 'b.next',
+  };
+
+  const fold = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+  /** "Samuel W. Schaffter" and "Samuel Schaffter" are one person: first and last name. */
+  function personKey(name) {
+    const words = fold(name).replace(/[.,]/g, ' ').split(/\s+/).filter(Boolean);
+    return words.length > 1 ? `${words[0]} ${words[words.length - 1]}` : words[0];
+  }
+
+  /** "Kamat Lab, Northwestern University, Evanston, IL" → Northwestern University, US. */
+  function parseAffiliation(affiliation) {
+    if (!affiliation || /generated-uid/.test(affiliation)) return null;
+    const parts = affiliation.split(',').map((p) => p.trim()).filter(Boolean);
+    const named = parts.filter((p) => !/\blab$/i.test(p) && !/\b(department|dept)\b/i.test(p));
+    const first = named[0] || parts[0];
+    if (!first) return null;
+    // Affiliations end "City, ST" in the US and "City, Country" elsewhere.
+    const last = parts.length > 2 ? parts[parts.length - 1] : undefined;
+    const country = last && last !== 'UK' && /^[A-Z]{2}$/.test(last) ? 'US' : last;
+    return { institution: INSTITUTION_NAMES[fold(first)] || first, country };
+  }
+
+  function countPeople(works) {
+    const names = works.flatMap((w) => (w.authors || []).map((a) => a.name?.trim()));
+    return new Set(names.filter((n) => n && !GROUP_AUTHOR.test(n)).map(personKey)).size;
+  }
+
+  function countInstitutions(configs) {
+    const institutions = new Set();
+    const countries = new Set();
+    for (const config of configs) {
+      const project = config.projects?.[0];
+      const names = new Map((project?.affiliations || []).map((a) => [a.id, a.name]));
+      for (const id of (project?.authors || []).flatMap((a) => a.affiliations || [])) {
+        const parsed = parseAffiliation(names.get(id) || id);
+        if (!parsed) continue;
+        institutions.add(fold(parsed.institution));
+        if (parsed.country) countries.add(parsed.country);
+      }
+    }
+    return { count: institutions.size, countries: [...countries].sort() };
+  }
+
+  function institutionsLabel(countries) {
+    if (!countries.length) return 'institutions';
+    if (countries.length > 2) return `institutions in ${countries.length} countries`;
+    return `institutions in the ${[...countries].sort((a, b) => (a === 'US' ? -1 : b === 'US' ? 1 : 0)).join(' and ')}`;
+  }
+
+  const NUMBERS_CSS = `
+    .nucleus-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem;
+      margin: 0; padding: 1.75rem 0;
+      border-block: 1px solid color-mix(in oklab, ${ACCENT} 35%, transparent); }
+    .nucleus-numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.4rem; }
+    .nucleus-numbers dd { margin: 0; font-size: 2.75rem; font-weight: 700; line-height: 1; color: ${ACCENT}; }
+    .nucleus-numbers dt { font-size: 1rem; font-weight: 400; line-height: 1.4; }
+    .dark .nucleus-numbers dd { color: #5fbf8f; }
+    .dark .nucleus-numbers { border-color: color-mix(in oklab, #5fbf8f 40%, transparent); }
+    @media (max-width: 767px) {
+      .nucleus-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: 1rem; }
+      .nucleus-numbers dd { font-size: 2.25rem; }
+    }
+  `;
+
+  function NucleusDevnotesNumbers({ node }) {
+    const [works, setWorks] = useState(null);
+    const [institutions, setInstitutions] = useState(null);
+    const [failed, setFailed] = useState(false);
+
+    useEffect(() => {
+      let current = true;
+      const getJson = (url) =>
+        fetch(url).then((res) => {
+          if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+          return res.json();
+        });
+      getJson(`https://scms.curvenote.com/v1/sites/${node.venue}/works?limit=${node.limit}`)
+        .then((data) => {
+          const items = (data.items || []).filter((w) => !HIDDEN_COLLECTIONS.has(w.collection?.slug));
+          if (!current) return;
+          setWorks(items);
+          // Affiliations are only in each note's own config. If one can't be read, the
+          // count stays a dash rather than showing a number that is too low.
+          Promise.all(items.map((w) => getJson(w.links?.config)))
+            .then((configs) => current && setInstitutions(countInstitutions(configs)))
+            .catch(() => {});
+        })
+        .catch(() => current && setFailed(true));
+      return () => {
+        current = false;
+      };
+    }, [node.venue, node.limit]);
+
+    if (failed) return null;
+
+    const numbers = [
+      [works?.length, 'Developer Notes published'],
+      [works && countPeople(works), 'contributors'],
+      [institutions?.count, institutionsLabel(institutions?.countries || [])],
+      [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'notes used in the Nucleus Docs'],
+    ];
+    return h(
+      'div',
+      { className: 'not-prose col-screen-inset' },
+      h('style', {}, NUMBERS_CSS),
+      h(
+        'dl',
+        { className: 'nucleus-numbers' },
+        ...numbers.map(([value, label], i) =>
+          h('div', { key: i }, h('dt', {}, label), h('dd', {}, value ?? '–')),
+        ),
+      ),
+    );
+  }
+
   return {
-    nucleusDevnotesFilter: NucleusDevnotesFilter,
+    // One node type for both views, as each renderer file is registered for one type.
+    nucleusDevnotesFilter: ({ node }) =>
+      h(node.view === 'numbers' ? NucleusDevnotesNumbers : NucleusDevnotesFilter, { node }),
   };
 }
