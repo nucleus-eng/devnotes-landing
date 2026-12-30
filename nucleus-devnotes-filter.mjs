@@ -1,6 +1,6 @@
 const devnotesFilterDirective = {
   name: 'nucleus-devnotes-filter',
-  doc: 'A client-side filterable grid of devnotes, fetched from the venue works API, filtered by collection.',
+  doc: 'A client-side filterable grid of devnotes, fetched from the venue works API, filtered by collection and tag.',
   options: {
     venue: {
       type: String,
@@ -10,9 +10,17 @@ const devnotesFilterDirective = {
       type: Number,
       doc: 'The maximum number of works to fetch.',
     },
+    collection: {
+      type: String,
+      doc: 'List only the works in this collection, by its name.',
+    },
+    tag: {
+      type: String,
+      doc: 'List only the works with this submission tag, by its name, such as `chicago-node`.',
+    },
     'show-filters': {
       type: Boolean,
-      doc: 'Whether to show the collection filter chips. Defaults to true.',
+      doc: 'Whether to show the collection and tag filter chips. Defaults to true.',
     },
   },
   run(data) {
@@ -21,6 +29,8 @@ const devnotesFilterDirective = {
         type: 'nucleusDevnotesFilter',
         venue: data.options?.venue || 'bnext-devnotes',
         limit: data.options?.limit || 200,
+        collection: data.options?.collection,
+        tag: data.options?.tag,
         showFilters: data.options?.['show-filters'] !== false,
       },
     ];

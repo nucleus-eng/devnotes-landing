@@ -106,8 +106,8 @@ export default function ASTRenderer({ React }) {
 
   const activeChipStyle = {
     ...chipBaseStyle,
-    backgroundColor: ACCENT,
-    borderColor: ACCENT,
+    background: ACCENT,
+    border: `1px solid ${ACCENT}`,
     color: '#ffffff',
   };
 
@@ -342,10 +342,52 @@ export default function ASTRenderer({ React }) {
     );
   }
 
+  // A collection keeps its first slug when it is renamed, so match either.
+  const inCollection = (work, name) => work.collection?.name === name || work.collection?.slug === name;
+  const hasTag = (work, name) => (work.submission_tags || []).some((t) => t.name === name);
+
+  /** The collections or tags on these works, each with its number of works, by title. */
+  function countBy(works, entriesOf) {
+    const counts = new Map();
+    works.forEach((w) =>
+      entriesOf(w).forEach(({ name, title }) => {
+        const entry = counts.get(name) || { name, title, count: 0 };
+        entry.count += 1;
+        counts.set(name, entry);
+      }),
+    );
+    return [...counts.values()].sort((a, b) => a.title.localeCompare(b.title));
+  }
+
+  const collectionEntries = ({ collection: c }) =>
+    c?.slug && !c.slug.endsWith('-pinned') ? [{ name: c.name || c.slug, title: c.content?.title || c.slug }] : [];
+  const tagEntries = (w) => (w.submission_tags || []).map((t) => ({ name: t.name, title: t.label }));
+
+  /** One row of filter chips. Pressing the chosen one again clears it. */
+  function FilterChips({ label, all, options, selected, onSelect }) {
+    return h(
+      'div',
+      { role: 'group', 'aria-label': label, style: { display: 'flex', flexWrap: 'wrap', gap: '0.5rem' } },
+      [{ name: null, title: 'All', count: all }, ...options].map((o) =>
+        h(
+          'button',
+          {
+            key: o.name ?? '',
+            'aria-pressed': selected === o.name,
+            style: selected === o.name ? activeChipStyle : chipBaseStyle,
+            onClick: () => onSelect(selected === o.name ? null : o.name),
+          },
+          `${o.title} (${o.count})`,
+        ),
+      ),
+    );
+  }
+
   function NucleusDevnotesFilter({ node }) {
     const [works, setWorks] = useState(null);
     const [error, setError] = useState(null);
-    const [selected, setSelected] = useState('all');
+    const [collection, setCollection] = useState(null);
+    const [tag, setTag] = useState(null);
     const [licenses, setLicenses] = useState({});
 
     useEffect(() => {
@@ -356,7 +398,12 @@ export default function ASTRenderer({ React }) {
           return res.json();
         })
         .then((data) => {
-          const items = (data.items || []).filter((w) => !HIDDEN_COLLECTIONS.has(w.collection?.slug));
+          const items = (data.items || []).filter(
+            (w) =>
+              !HIDDEN_COLLECTIONS.has(w.collection?.slug) &&
+              (!node.collection || inCollection(w, node.collection)) &&
+              (!node.tag || hasTag(w, node.tag)),
+          );
           setWorks(items);
           // Each work's license lives on its own published config.json, not the works-list
           // response, so fetch it per devnote rather than assume every work is CC-BY.
@@ -374,7 +421,7 @@ export default function ASTRenderer({ React }) {
           });
         })
         .catch((err) => setError(err.message || String(err)));
-    }, [node.venue, node.limit]);
+    }, [node.venue, node.limit, node.collection, node.tag]);
 
     if (error) {
       return h('p', { style: { opacity: 0.7 } }, `Could not load devnotes (${error}).`);
@@ -383,20 +430,17 @@ export default function ASTRenderer({ React }) {
       return h('p', { style: { opacity: 0.7 } }, 'Loading devnotes…');
     }
 
-    const collectionCounts = new Map();
-    works.forEach((w) => {
-      const slug = w.collection?.slug;
-      const title = w.collection?.content?.title || slug;
-      if (!slug || slug.endsWith('-pinned')) return;
-      const entry = collectionCounts.get(slug) || { title, count: 0 };
-      entry.count += 1;
-      collectionCounts.set(slug, entry);
-    });
-    const collections = Array.from(collectionCounts.entries())
-      .map(([slug, { title, count }]) => ({ slug, title, count }))
-      .sort((a, b) => a.title.localeCompare(b.title));
+    if (!works.length) {
+      return h('p', { style: { opacity: 0.7 } }, 'No devnotes here yet.');
+    }
 
-    const filtered = selected === 'all' ? works : works.filter((w) => w.collection?.slug === selected);
+    // Each row counts what the other row's choice leaves, so a chip never leads to an empty page.
+    const inChosenCollection = collection ? works.filter((w) => inCollection(w, collection)) : works;
+    const withChosenTag = tag ? works.filter((w) => hasTag(w, tag)) : works;
+    const collections = countBy(withChosenTag, collectionEntries);
+    const tags = countBy(inChosenCollection, tagEntries).filter((t) => t.name !== node.tag);
+    const filtered = inChosenCollection.filter((w) => !tag || hasTag(w, tag));
+    const showCollections = !node.collection && (collection || collections.length > 1);
 
     return h(
       'div',
@@ -404,26 +448,23 @@ export default function ASTRenderer({ React }) {
       node.showFilters &&
         h(
           'div',
-          { style: { display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' } },
-          h(
-            'button',
-            {
-              style: selected === 'all' ? activeChipStyle : chipBaseStyle,
-              onClick: () => setSelected('all'),
-            },
-            `All (${works.length})`,
-          ),
-          ...collections.map((c) =>
-            h(
-              'button',
-              {
-                key: c.slug,
-                style: selected === c.slug ? activeChipStyle : chipBaseStyle,
-                onClick: () => setSelected(c.slug),
-              },
-              `${c.title} (${c.count})`,
-            ),
-          ),
+          { style: { display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' } },
+          showCollections &&
+            h(FilterChips, {
+              label: 'Filter by collection',
+              all: withChosenTag.length,
+              options: collections,
+              selected: collection,
+              onSelect: setCollection,
+            }),
+          tags.length > 0 &&
+            h(FilterChips, {
+              label: 'Filter by tag',
+              all: inChosenCollection.length,
+              options: tags,
+              selected: tag,
+              onSelect: setTag,
+            }),
         ),
       h(
         'div',
