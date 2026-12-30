@@ -2,7 +2,7 @@
 title: "DevStudio 2026"
 subtitle: "DevNotes in progress"
 thumbnail: thumbnail-cells.png
-description: please add for social previews
+description: "Developer Notes from DevStudio 2026, still being updated."
 site:
   options:
     hide_outline: true

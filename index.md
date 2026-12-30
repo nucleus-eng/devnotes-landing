@@ -1,5 +1,6 @@
 ---
 title: Welcome
+description: "Open-access plans, results and replications for building synthetic cells, from b.next, Nucleus Labs and the wider community."
 site:
   options:
     hide_outline: true

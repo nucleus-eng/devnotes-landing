@@ -2,7 +2,7 @@
 title: "DevNotes Network"
 subtitle: "Who writes DevNotes"
 thumbnail: thumbnail-cells.png
-description: please add for social previews
+description: "See who writes Nucleus Developer Notes and who they work with. Find yourself, or pick a lab to see its people."
 site:
   options:
     hide_outline: true
