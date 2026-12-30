@@ -16,7 +16,7 @@ site:
 :actions: [Write a DevNote](https://docs.nucleus.engineering/start/contribute/#share-a-result-devnote) [Nucleus](https://nucleus.engineering) [Contact Us](mailto:build@bnext.bio)
 Build synthetic cells that work
 
-Developer Notes are where the synthetic cell community shares plans, results, and replications in the open, for anyone to pick up and build on. Work that proves broadly useful becomes part of Nucleus.
+Developer Notes are where the synthetic cell community shares plans, results, and replications as the work happens. Each one is citable and licensed for others to use, so a result in one lab can be the starting point in the next. Work that proves broadly useful becomes part of Nucleus, our open platform.
 :::
 
 :::{nucleus-devnotes-numbers}
