@@ -174,13 +174,10 @@ export default function ASTRenderer({ React }) {
     whiteSpace: 'nowrap',
   };
 
-  // Styles any license id Curvenote returns. CC-BY is the baseline every devnote already
-  // carries, so it stays neutral; CERN-OHL-P is the additional grant worth encouraging,
-  // so it gets the house green. Anything unrecognized falls back to neutral too, rather
-  // than silently mislabeling it as CC-BY.
+  // Styles any license id Curvenote returns: CERN-OHL-P gets the house green, and anything
+  // else, CC-BY included, stays neutral.
   function licenseBadgeStyle(licenseId) {
-    const id = licenseId || 'CC-BY-4.0';
-    if (/^CERN-OHL/i.test(id)) {
+    if (/^CERN-OHL/i.test(licenseId)) {
       return { ...licensePillBase, backgroundColor: ACCENT };
     }
     return { ...licensePillBase, backgroundColor: NEUTRAL };
@@ -301,11 +298,8 @@ export default function ASTRenderer({ React }) {
             'span',
             { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.4rem' } },
             work.doi && h('span', { style: { fontSize: '0.7rem', opacity: 0.6 } }, `doi:${work.doi}`),
-            h('span', { style: licenseBadgeStyle(licenseId) }, licenseId || 'CC-BY-4.0'),
-            // Nucleus has no per-devnote field recording an additional CERN-OHL-P patent-rights
-            // grant; today a devnote being cited from docs is the only available signal that one
-            // was made, since that grant is a precondition for inclusion there.
-            docsRefs && h('span', { style: licenseBadgeStyle('CERN-OHL-P-2.0') }, 'CERN-OHL-P-2.0'),
+            // The note's own metadata is the only source for its license: no badge until it's read.
+            licenseId && h('span', { style: licenseBadgeStyle(licenseId) }, licenseId),
           ),
         ),
         sourceUrl &&
