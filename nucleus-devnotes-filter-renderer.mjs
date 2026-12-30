@@ -539,13 +539,14 @@ export default function ASTRenderer({ React }) {
   }
 
   const NUMBERS_CSS = `
-    .nucleus-numbers-title { margin: 0 0 1.25rem; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+    .nucleus-numbers-title { margin: 0 0 1.25rem; font-size: 1.75rem; font-weight: 700; line-height: 1.2; text-align: center; }
     .nucleus-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem;
       margin: 0; padding: 1.75rem 0;
       border-block: 1px solid color-mix(in oklab, ${ACCENT} 35%, transparent); }
-    .nucleus-numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.4rem; }
+    .nucleus-numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center;
+      gap: 0.4rem; text-align: center; }
     .nucleus-numbers dd { margin: 0; font-size: 2.75rem; font-weight: 700; line-height: 1; color: ${ACCENT}; }
-    .nucleus-numbers dt { max-width: 17rem; font-size: 1rem; font-weight: 400; line-height: 1.4; }
+    .nucleus-numbers dt { max-width: 19rem; font-size: 1rem; font-weight: 400; line-height: 1.4; text-wrap: balance; }
     .dark .nucleus-numbers dd { color: #5fbf8f; }
     .dark .nucleus-numbers { border-color: color-mix(in oklab, #5fbf8f 40%, transparent); }
     @media (max-width: 767px) {
@@ -587,10 +588,10 @@ export default function ASTRenderer({ React }) {
     if (failed) return null;
 
     const numbers = [
-      [works?.length, 'Developer Notes published in the open'],
+      [works?.length, 'DevNotes on building and testing synthetic cells'],
       [works && countPeople(works), 'contributors from across the synthetic cell community'],
       [institutions, 'universities, companies, and research institutes contributing'],
-      [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'notes cited in the Nucleus Docs for others to build on'],
+      [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'DevNotes cited in the Nucleus Docs, with designs licensed to make and use'],
     ];
     return h(
       'div',
