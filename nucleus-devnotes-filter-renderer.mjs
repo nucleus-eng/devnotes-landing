@@ -187,7 +187,9 @@ export default function ASTRenderer({ React }) {
     if (!dateStr) return '';
     const d = new Date(dateStr);
     if (Number.isNaN(d.getTime())) return dateStr;
-    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    // Dates come as "2026-11-24", which is midnight UTC: read them in UTC, or anyone west of
+    // it sees the day before.
+    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
   }
 
   function DevnoteCard({ work, licenseId }) {
