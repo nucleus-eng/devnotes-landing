@@ -1,6 +1,6 @@
 ---
 title: Welcome
-description: "Open-access plans, results and replications for building synthetic cells, from b.next, Nucleus Labs and the wider community."
+description: "Open-access plans, results, and replications for building synthetic cells, from b.next, Nucleus Labs, and the wider community."
 site:
   options:
     hide_outline: true
@@ -16,7 +16,7 @@ site:
 :actions: [Write a DevNote](https://docs.nucleus.engineering/start/contribute/#share-a-result-devnote) [Nucleus](https://nucleus.engineering) [Contact Us](mailto:build@bnext.bio)
 Build synthetic cells that work
 
-Developer Notes are open-access plans, results and replications from b.next, Nucleus Labs and the wider synthetic cell community. The ones that prove broadly useful become part of Nucleus.
+Developer Notes are where the synthetic cell community shares plans, results, and replications in the open, for anyone to pick up and build on. Work that proves broadly useful becomes part of Nucleus.
 :::
 
 :::{nucleus-devnotes-numbers}
