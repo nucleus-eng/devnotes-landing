@@ -1,5 +1,6 @@
 ---
 title: Welcome
+description: "Open-access plans, results, and replications for building synthetic cells, from b.next, Nucleus Labs, and the wider community."
 site:
   options:
     hide_outline: true
@@ -12,12 +13,18 @@ site:
 :max-width: 100
 :overlay: 60
 :kicker: nucleus
-:actions: [Nucleus](https://nucleus.engineering) [Contact Us](mailto:build@bnext.bio)
-Build synthetic cells that work
+:actions: [Write a DevNote](https://docs.nucleus.engineering/start/contribute/#share-a-result-devnote) [Nucleus](https://nucleus.engineering) [Contact Us](mailto:build@bnext.bio)
+Plans, results, and replications
+
+DevNotes are where the synthetic cell community shares its work. Each one is citable and licensed for reuse, so a result in one lab can be the starting point in the next. Work that proves broadly useful becomes part of the Nucleus Docs, the up-to-date guide to building synthetic cells.
 :::
 
-:::::{div .col-screen-inset .flex .justify-center}
-::::{div .w-full .max-w-xl}
+:::{nucleus-devnotes-numbers}
+:venue: bnext-devnotes
+:::
+
+:::::{div .col-screen-inset .flex .justify-center .px-4 .py-4}
+::::{div .w-full .max-w-md}
 :::{anywidget} https://devnotes-search.pages.dev/widget.mjs
 :::
 ::::
@@ -25,11 +32,9 @@ Build synthetic cells that work
 
 :::{nucleus-devnotes-filter}
 :venue: bnext-devnotes
-:limit: 20
+:limit: 10
 :show-filters: false
 :::
-
-DevNotes come from b.next's Core Development Team, from Nucleus Labs residents and fellows, and from the wider developer community. New [Nucleus platform](https://docs.nucleus.engineering/) developments appear here first. DevNotes are open access and open source. If you work on synthetic cells or with the Nucleus platform, [submit a DevNote](mailto:build@bnext.bio), the ones that prove broadly useful get integrated back into Nucleus.
 
 ::::{grid} 1 1 2 2
 

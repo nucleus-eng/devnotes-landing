@@ -6,7 +6,7 @@ project:
     mystmd: https://mystmd.org/guide
   title: Nucleus Developer Notes
   thumbnail: thumbnail-cells.png
-  description: please add for social previews
+  description: "Open-access plans, results, and replications for building synthetic cells, from b.next, Nucleus Labs, and the wider community."
   github: https://github.com/bnext-bio/nucleus-devnotes-landing
   license: CC-BY-4.0
   open_access: true

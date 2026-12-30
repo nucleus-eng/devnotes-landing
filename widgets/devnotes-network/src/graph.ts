@@ -168,7 +168,7 @@ const PINNED_HOME: Record<string, string> = {
 
 /** Authors that are a workshop, a group or an agent, not a person. */
 const GROUP =
-  /workshop|participants|working group|module|meeting|^igor$|^b\.next$|find ?what ?matters/i;
+  /workshop|participants|working group|module|meeting|^igor$|^b\.next$|find ?what ?matters|^stemloop$/i;
 
 /** ORCIDs that are placeholders, not anyone's. */
 const PLACEHOLDER_ORCID = /^0000-0000-0000-000\d$/;
@@ -221,6 +221,7 @@ const INSTITUTION_ALIASES: Record<string, string> = {
   'b.next': 'b.next',
   'find what matters': 'Find What Matters',
   findwhatmatters: 'Find What Matters',
+  'cellular engineering group': 'National Institute of Standards and Technology',
 };
 
 /**

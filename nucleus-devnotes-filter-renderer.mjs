@@ -174,13 +174,10 @@ export default function ASTRenderer({ React }) {
     whiteSpace: 'nowrap',
   };
 
-  // Styles any license id Curvenote returns. CC-BY is the baseline every devnote already
-  // carries, so it stays neutral; CERN-OHL-P is the additional grant worth encouraging,
-  // so it gets the house green. Anything unrecognized falls back to neutral too, rather
-  // than silently mislabeling it as CC-BY.
+  // Styles any license id Curvenote returns: CERN-OHL-P gets the house green, and anything
+  // else, CC-BY included, stays neutral.
   function licenseBadgeStyle(licenseId) {
-    const id = licenseId || 'CC-BY-4.0';
-    if (/^CERN-OHL/i.test(id)) {
+    if (/^CERN-OHL/i.test(licenseId)) {
       return { ...licensePillBase, backgroundColor: ACCENT };
     }
     return { ...licensePillBase, backgroundColor: NEUTRAL };
@@ -190,7 +187,9 @@ export default function ASTRenderer({ React }) {
     if (!dateStr) return '';
     const d = new Date(dateStr);
     if (Number.isNaN(d.getTime())) return dateStr;
-    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    // Dates come as "2026-11-24", which is midnight UTC: read them in UTC, or anyone west of
+    // it sees the day before.
+    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
   }
 
   function DevnoteCard({ work, licenseId }) {
@@ -269,7 +268,15 @@ export default function ASTRenderer({ React }) {
         h('img', {
           src: thumbnail,
           alt: '',
-          style: { width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' },
+          // The whole figure, on white so transparent ones stay readable in dark mode.
+          style: {
+            width: '100%',
+            aspectRatio: '16 / 9',
+            objectFit: 'contain',
+            boxSizing: 'border-box',
+            padding: '6px',
+            background: '#fff',
+          },
         }),
       h(
         'div',
@@ -301,11 +308,8 @@ export default function ASTRenderer({ React }) {
             'span',
             { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.4rem' } },
             work.doi && h('span', { style: { fontSize: '0.7rem', opacity: 0.6 } }, `doi:${work.doi}`),
-            h('span', { style: licenseBadgeStyle(licenseId) }, licenseId || 'CC-BY-4.0'),
-            // Nucleus has no per-devnote field recording an additional CERN-OHL-P patent-rights
-            // grant; today a devnote being cited from docs is the only available signal that one
-            // was made, since that grant is a precondition for inclusion there.
-            docsRefs && h('span', { style: licenseBadgeStyle('CERN-OHL-P-2.0') }, 'CERN-OHL-P-2.0'),
+            // The note's own metadata is the only source for its license: no badge until it's read.
+            licenseId && h('span', { style: licenseBadgeStyle(licenseId) }, licenseId),
           ),
         ),
         sourceUrl &&
@@ -442,7 +446,130 @@ export default function ASTRenderer({ React }) {
     );
   }
 
+  // ─── The numbers strip ───────────────────────────────────────────────────────────────
+
+  // Authors that are a workshop, a group, a company or an agent, not a person. Keep in
+  // step with GROUP in widgets/devnotes-network/src/graph.ts, so both pages count the
+  // same people.
+  const GROUP_AUTHOR =
+    /workshop|participants|working group|module|meeting|^igor$|^b\.next$|find ?what ?matters|^stemloop$/i;
+
+  // Affiliations whose first part (after any lab or department) isn't the institution's name.
+  const INSTITUTION_NAMES = {
+    'cellular engineering group': 'National Institute of Standards and Technology',
+    'cshl synthetic biology summer course': 'Cold Spring Harbor Laboratory',
+    'nucleus labs': 'b.next',
+  };
+
+  const fold = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+  /** "Samuel W. Schaffter" and "Samuel Schaffter" are one person: first and last name. */
+  function personKey(name) {
+    const words = fold(name).replace(/[.,]/g, ' ').split(/\s+/).filter(Boolean);
+    return words.length > 1 ? `${words[0]} ${words[words.length - 1]}` : words[0];
+  }
+
+  /** "Kamat Lab, Northwestern University, Evanston, IL" → Northwestern University. */
+  function institutionName(affiliation) {
+    if (!affiliation || /generated-uid/.test(affiliation)) return null;
+    const parts = affiliation.split(',').map((p) => p.trim()).filter(Boolean);
+    const named = parts.filter((p) => !/\blab$/i.test(p) && !/\b(department|dept)\b/i.test(p));
+    const first = named[0] || parts[0];
+    return first ? INSTITUTION_NAMES[fold(first)] || first : null;
+  }
+
+  // Authors only: people named in a note's text, such as in its acknowledgements, aren't counted.
+  function countPeople(works) {
+    const names = works.flatMap((w) => (w.authors || []).map((a) => a.name?.trim()));
+    return new Set(names.filter((n) => n && !GROUP_AUTHOR.test(n)).map(personKey)).size;
+  }
+
+  function countInstitutions(configs) {
+    const institutions = new Set();
+    for (const config of configs) {
+      const project = config.projects?.[0];
+      const names = new Map((project?.affiliations || []).map((a) => [a.id, a.name]));
+      for (const id of (project?.authors || []).flatMap((a) => a.affiliations || [])) {
+        const name = institutionName(names.get(id) || id);
+        if (name) institutions.add(fold(name));
+      }
+    }
+    return institutions.size;
+  }
+
+  const NUMBERS_CSS = `
+    .nucleus-numbers-title { margin: 0 0 1.25rem; font-size: 1.75rem; font-weight: 700; line-height: 1.2; text-align: center; }
+    .nucleus-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem;
+      margin: 0; padding: 1.75rem 0;
+      border-block: 1px solid color-mix(in oklab, ${ACCENT} 35%, transparent); }
+    .nucleus-numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center;
+      gap: 0.4rem; text-align: center; }
+    .nucleus-numbers dd { margin: 0; font-size: 2.75rem; font-weight: 700; line-height: 1; color: ${ACCENT}; }
+    .nucleus-numbers dt { max-width: 19rem; font-size: 1rem; font-weight: 400; line-height: 1.4; text-wrap: balance; }
+    .dark .nucleus-numbers dd { color: #5fbf8f; }
+    .dark .nucleus-numbers { border-color: color-mix(in oklab, #5fbf8f 40%, transparent); }
+    @media (max-width: 767px) {
+      .nucleus-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: 1rem; }
+      .nucleus-numbers-title { margin-inline: 1rem; font-size: 1.5rem; }
+      .nucleus-numbers dd { font-size: 2.25rem; }
+    }
+  `;
+
+  function NucleusDevnotesNumbers({ node }) {
+    const [works, setWorks] = useState(null);
+    const [institutions, setInstitutions] = useState(null);
+    const [failed, setFailed] = useState(false);
+
+    useEffect(() => {
+      let current = true;
+      const getJson = (url) =>
+        fetch(url).then((res) => {
+          if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+          return res.json();
+        });
+      getJson(`https://scms.curvenote.com/v1/sites/${node.venue}/works?limit=${node.limit}`)
+        .then((data) => {
+          const items = (data.items || []).filter((w) => !HIDDEN_COLLECTIONS.has(w.collection?.slug));
+          if (!current) return;
+          setWorks(items);
+          // Affiliations are only in each note's own config. If one can't be read, the
+          // count stays a dash rather than showing a number that is too low.
+          Promise.all(items.map((w) => getJson(w.links?.config)))
+            .then((configs) => current && setInstitutions(countInstitutions(configs)))
+            .catch(() => {});
+        })
+        .catch(() => current && setFailed(true));
+      return () => {
+        current = false;
+      };
+    }, [node.venue, node.limit]);
+
+    if (failed) return null;
+
+    const numbers = [
+      [works?.length, 'DevNotes on building and testing synthetic cells'],
+      [works && countPeople(works), 'contributors from across the synthetic cell community'],
+      [institutions, 'universities, companies, and research institutes contributing'],
+      [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'DevNotes cited in the Nucleus Docs, with designs licensed to make and use'],
+    ];
+    return h(
+      'div',
+      { className: 'not-prose col-screen-inset' },
+      h('style', {}, NUMBERS_CSS),
+      h('h2', { className: 'nucleus-numbers-title' }, 'Building synthetic cells together'),
+      h(
+        'dl',
+        { className: 'nucleus-numbers' },
+        ...numbers.map(([value, label], i) =>
+          h('div', { key: i }, h('dt', {}, label), h('dd', {}, value ?? '–')),
+        ),
+      ),
+    );
+  }
+
   return {
-    nucleusDevnotesFilter: NucleusDevnotesFilter,
+    // One node type for both views, as each renderer file is registered for one type.
+    nucleusDevnotesFilter: ({ node }) =>
+      h(node.view === 'numbers' ? NucleusDevnotesNumbers : NucleusDevnotesFilter, { node }),
   };
 }
