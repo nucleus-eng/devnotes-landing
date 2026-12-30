@@ -424,14 +424,14 @@ export default function ASTRenderer({ React }) {
     }, [node.venue, node.limit, node.collection, node.tag]);
 
     if (error) {
-      return h('p', { style: { opacity: 0.7 } }, `Could not load devnotes (${error}).`);
+      return h('p', { style: { opacity: 0.7 } }, `Could not load DevNotes (${error}).`);
     }
     if (!works) {
-      return h('p', { style: { opacity: 0.7 } }, 'Loading devnotes…');
+      return h('p', { style: { opacity: 0.7 } }, 'Loading DevNotes…');
     }
 
     if (!works.length) {
-      return h('p', { style: { opacity: 0.7 } }, 'No devnotes here yet.');
+      return h('p', { style: { opacity: 0.7 } }, 'No DevNotes here yet.');
     }
 
     // Each row counts what the other row's choice leaves, so a chip never leads to an empty page.
