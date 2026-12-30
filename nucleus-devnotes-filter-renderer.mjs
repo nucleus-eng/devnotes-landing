@@ -268,7 +268,15 @@ export default function ASTRenderer({ React }) {
         h('img', {
           src: thumbnail,
           alt: '',
-          style: { width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' },
+          // The whole figure, on white so transparent ones stay readable in dark mode.
+          style: {
+            width: '100%',
+            aspectRatio: '16 / 9',
+            objectFit: 'contain',
+            boxSizing: 'border-box',
+            padding: '6px',
+            background: '#fff',
+          },
         }),
       h(
         'div',
