@@ -12,7 +12,7 @@ site:
 :max-width: 100
 :overlay: 60
 :kicker: nucleus
-:actions: [Nucleus](https://nucleus.engineering) [Contact Us](mailto:build@bnext.bio)
+:actions: [Write a DevNote](https://docs.nucleus.engineering/start/contribute/) [Nucleus](https://nucleus.engineering) [Contact Us](mailto:build@bnext.bio)
 Build synthetic cells that work
 :::
 
