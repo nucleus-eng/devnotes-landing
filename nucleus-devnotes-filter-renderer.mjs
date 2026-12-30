@@ -459,19 +459,16 @@ export default function ASTRenderer({ React }) {
     return words.length > 1 ? `${words[0]} ${words[words.length - 1]}` : words[0];
   }
 
-  /** "Kamat Lab, Northwestern University, Evanston, IL" → Northwestern University, US. */
-  function parseAffiliation(affiliation) {
+  /** "Kamat Lab, Northwestern University, Evanston, IL" → Northwestern University. */
+  function institutionName(affiliation) {
     if (!affiliation || /generated-uid/.test(affiliation)) return null;
     const parts = affiliation.split(',').map((p) => p.trim()).filter(Boolean);
     const named = parts.filter((p) => !/\blab$/i.test(p) && !/\b(department|dept)\b/i.test(p));
     const first = named[0] || parts[0];
-    if (!first) return null;
-    // Affiliations end "City, ST" in the US and "City, Country" elsewhere.
-    const last = parts.length > 2 ? parts[parts.length - 1] : undefined;
-    const country = last && last !== 'UK' && /^[A-Z]{2}$/.test(last) ? 'US' : last;
-    return { institution: INSTITUTION_NAMES[fold(first)] || first, country };
+    return first ? INSTITUTION_NAMES[fold(first)] || first : null;
   }
 
+  // Authors only: people named in a note's text, such as in its acknowledgements, aren't counted.
   function countPeople(works) {
     const names = works.flatMap((w) => (w.authors || []).map((a) => a.name?.trim()));
     return new Set(names.filter((n) => n && !GROUP_AUTHOR.test(n)).map(personKey)).size;
@@ -479,24 +476,15 @@ export default function ASTRenderer({ React }) {
 
   function countInstitutions(configs) {
     const institutions = new Set();
-    const countries = new Set();
     for (const config of configs) {
       const project = config.projects?.[0];
       const names = new Map((project?.affiliations || []).map((a) => [a.id, a.name]));
       for (const id of (project?.authors || []).flatMap((a) => a.affiliations || [])) {
-        const parsed = parseAffiliation(names.get(id) || id);
-        if (!parsed) continue;
-        institutions.add(fold(parsed.institution));
-        if (parsed.country) countries.add(parsed.country);
+        const name = institutionName(names.get(id) || id);
+        if (name) institutions.add(fold(name));
       }
     }
-    return { count: institutions.size, countries: [...countries].sort() };
-  }
-
-  function institutionsLabel(countries) {
-    if (!countries.length) return 'institutions';
-    if (countries.length > 2) return `institutions in ${countries.length} countries`;
-    return `institutions in the ${[...countries].sort((a, b) => (a === 'US' ? -1 : b === 'US' ? 1 : 0)).join(' and ')}`;
+    return institutions.size;
   }
 
   const NUMBERS_CSS = `
@@ -548,7 +536,7 @@ export default function ASTRenderer({ React }) {
     const numbers = [
       [works?.length, 'Developer Notes published'],
       [works && countPeople(works), 'contributors'],
-      [institutions?.count, institutionsLabel(institutions?.countries || [])],
+      [institutions, 'institutions'],
       [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'notes cited in the Nucleus Docs'],
     ];
     return h(
