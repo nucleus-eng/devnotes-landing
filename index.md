@@ -32,7 +32,7 @@ Developer Notes are where the synthetic cell community shares plans, results, an
 
 :::{nucleus-devnotes-filter}
 :venue: bnext-devnotes
-:limit: 20
+:limit: 10
 :show-filters: false
 :::
 
