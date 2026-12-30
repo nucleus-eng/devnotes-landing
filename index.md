@@ -14,6 +14,8 @@ site:
 :kicker: nucleus
 :actions: [Write a DevNote](https://docs.nucleus.engineering/start/contribute/) [Nucleus](https://nucleus.engineering) [Contact Us](mailto:build@bnext.bio)
 Build synthetic cells that work
+
+Developer Notes are open-access plans, results and replications from b.next, Nucleus Labs and the wider synthetic cell community. The ones that prove broadly useful become part of Nucleus.
 :::
 
 :::{nucleus-devnotes-numbers}
@@ -32,8 +34,6 @@ Build synthetic cells that work
 :limit: 20
 :show-filters: false
 :::
-
-DevNotes come from b.next's Core Development Team, from Nucleus Labs residents and fellows, and from the wider developer community. New [Nucleus platform](https://docs.nucleus.engineering/) developments appear here first. DevNotes are open access and open source. If you work on synthetic cells or with the Nucleus platform, [submit a DevNote](mailto:build@bnext.bio), the ones that prove broadly useful get integrated back into Nucleus.
 
 ::::{grid} 1 1 2 2
 
