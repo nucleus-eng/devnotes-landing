@@ -16,7 +16,7 @@ site:
 :actions: [Write a DevNote](https://docs.nucleus.engineering/start/contribute/#share-a-result-devnote) [Nucleus](https://nucleus.engineering) [Contact Us](mailto:build@bnext.bio)
 Plans, results, and replications
 
-DevNotes are where the synthetic cell community shares its work. Each one is citable and licensed for others to use, so a result in one lab can be the starting point in the next. Work that proves broadly useful becomes part of the Nucleus Docs, the up-to-date guide to building synthetic cells.
+DevNotes are where the synthetic cell community shares its work. Each one is citable and licensed for reuse, so a result in one lab can be the starting point in the next. Work that proves broadly useful becomes part of the Nucleus Docs, the up-to-date guide to building synthetic cells.
 :::
 
 :::{nucleus-devnotes-numbers}
