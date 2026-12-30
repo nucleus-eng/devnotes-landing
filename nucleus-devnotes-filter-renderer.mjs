@@ -555,7 +555,7 @@ export default function ASTRenderer({ React }) {
       [works?.length, 'Developer Notes published'],
       [works && countPeople(works), 'contributors'],
       [institutions?.count, institutionsLabel(institutions?.countries || [])],
-      [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'notes used in the Nucleus Docs'],
+      [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'notes cited in the Nucleus Docs'],
     ];
     return h(
       'div',
