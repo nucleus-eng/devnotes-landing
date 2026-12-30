@@ -546,10 +546,10 @@ export default function ASTRenderer({ React }) {
     if (failed) return null;
 
     const numbers = [
-      [works?.length, 'Developer Notes published in the open'],
+      [works?.length, 'Developer Notes and counting'],
       [works && countPeople(works), 'contributors from across the synthetic cell community'],
       [institutions, 'universities, companies, and research institutes contributing'],
-      [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'notes cited in the Nucleus Docs for others to build on'],
+      [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'notes cited in the Nucleus Docs, where designs are licensed for anyone to make and use'],
     ];
     return h(
       'div',
