@@ -6,20 +6,8 @@ subtitle: "Developer Notes from the Chicago Node"
 #     hide_outline: true
 ---
 
-:::{cn:articles}
+:::{nucleus-devnotes-filter}
 :venue: bnext-devnotes
-:collection: chicago-pinned
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 1
-:::
-
-:::{cn:articles}
-:venue: bnext-devnotes
-:collection: devcells-node-chicago
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 15
+:limit: 200
+:tag: chicago-node
 :::

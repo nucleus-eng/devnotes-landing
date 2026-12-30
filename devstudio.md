@@ -13,11 +13,8 @@ site:
 :icon: false
 :::
 
-:::{cn:articles}
+:::{nucleus-devnotes-filter}
 :venue: bnext-devnotes
-:collection: devstudio-2026
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 18
+:limit: 200
+:tag: devstudio-2026
 :::

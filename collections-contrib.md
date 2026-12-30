@@ -16,11 +16,8 @@ subtitle: "Developer Notes from the Community"
 Popular and important contributions may be integrated into the Core distribution with materials being made available under OpenMTA. Reach out to us if you’d like to share your work!
 :::
 
-:::{cn:articles}
+:::{nucleus-devnotes-filter}
 :venue: bnext-devnotes
-:collection: nucleus-contrib
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 5
+:limit: 200
+:tag: community
 :::
