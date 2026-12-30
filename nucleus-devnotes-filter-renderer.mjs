@@ -490,16 +490,18 @@ export default function ASTRenderer({ React }) {
   }
 
   const NUMBERS_CSS = `
+    .nucleus-numbers-title { margin: 0 0 1.25rem; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
     .nucleus-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem;
       margin: 0; padding: 1.75rem 0;
       border-block: 1px solid color-mix(in oklab, ${ACCENT} 35%, transparent); }
     .nucleus-numbers > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.4rem; }
     .nucleus-numbers dd { margin: 0; font-size: 2.75rem; font-weight: 700; line-height: 1; color: ${ACCENT}; }
-    .nucleus-numbers dt { font-size: 1rem; font-weight: 400; line-height: 1.4; }
+    .nucleus-numbers dt { max-width: 17rem; font-size: 1rem; font-weight: 400; line-height: 1.4; }
     .dark .nucleus-numbers dd { color: #5fbf8f; }
     .dark .nucleus-numbers { border-color: color-mix(in oklab, #5fbf8f 40%, transparent); }
     @media (max-width: 767px) {
       .nucleus-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: 1rem; }
+      .nucleus-numbers-title { margin-inline: 1rem; font-size: 1.5rem; }
       .nucleus-numbers dd { font-size: 2.25rem; }
     }
   `;
@@ -536,15 +538,16 @@ export default function ASTRenderer({ React }) {
     if (failed) return null;
 
     const numbers = [
-      [works?.length, 'Developer Notes published'],
-      [works && countPeople(works), 'contributors'],
-      [institutions, 'institutions'],
-      [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'notes cited in the Nucleus Docs'],
+      [works?.length, 'Developer Notes published in the open'],
+      [works && countPeople(works), 'contributors from across the synthetic cell community'],
+      [institutions, 'universities, companies, and research institutes contributing'],
+      [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'notes cited in the Nucleus Docs for others to build on'],
     ];
     return h(
       'div',
       { className: 'not-prose col-screen-inset' },
       h('style', {}, NUMBERS_CSS),
+      h('h2', { className: 'nucleus-numbers-title' }, 'Building synthetic cells together'),
       h(
         'dl',
         { className: 'nucleus-numbers' },
