@@ -1,12 +1,12 @@
 ---
 title: "Et Cetera"
-description: "Methods, explainers, project reports, and everything else worth sharing in the open."
+description: "Where collections are made"
 site:
   options:
     hide_outline: true
 ---
 
-Methods, explainers, project reports, and everything else worth sharing in the open.
+Where collections are made
 
 :::{nucleus-devnotes-filter}
 :venue: bnext-devnotes
