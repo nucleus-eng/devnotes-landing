@@ -1,6 +1,6 @@
 ---
 title: "Workshops and Courses"
-subtitle: "DevNotes from workshops and courses that build on and contribute back to Nucleus"
+subtitle: "Work done for or at an event or workshop"
 # site:
 #   options:
 #     hide_outline: true
