@@ -4,8 +4,21 @@ export default function ASTRenderer({ React }) {
   const ACCENT = '#006837';
   const NEUTRAL = '#595959';
   const HIDDEN_COLLECTIONS = new Set(['staging']);
-  // Tags whose page is hidden: their notes are listed, but the filter row doesn't offer them.
+  // Tags with a hidden page: their notes are listed, but the filter row doesn't offer them.
   const HIDDEN_TAGS = new Set(['ai-scientist']);
+
+  // Pages that keep their address but aren't listed in the left bar. The theme lists every page
+  // it serves, so their entries are hidden here.
+  const NOT_IN_LEFT_BAR = [
+    '/devstudio',
+    '/collections-devcell-node-chicago',
+    '/collections-devcell-node-london',
+    '/collections-ai-scientist',
+    '/collections-core',
+    '/collections-contrib',
+    '/graph',
+  ];
+  const LEFT_BAR_CSS = `${NOT_IN_LEFT_BAR.map((href) => `[data-sidebar="menu-item"]:has(a[href="${href}"])`).join(', ')} { display: none; }`;
 
   // Devnotes under Node: Chicago and Node: London that were filed as living plans for work
   // to come, meant to be updated as results arrived, but never were; the real results for
@@ -610,6 +623,8 @@ export default function ASTRenderer({ React }) {
   return {
     // One node type for both views, as each renderer file is registered for one type.
     nucleusDevnotesFilter: ({ node }) =>
-      h(node.view === 'numbers' ? NucleusDevnotesNumbers : NucleusDevnotesFilter, { node }),
+      node.view === 'numbers'
+        ? h(NucleusDevnotesNumbers, { node })
+        : h(React.Fragment, {}, h('style', {}, LEFT_BAR_CSS), h(NucleusDevnotesFilter, { node })),
   };
 }

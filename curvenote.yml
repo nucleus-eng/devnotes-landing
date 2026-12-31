@@ -18,22 +18,16 @@ project:
     - file: collections-rfc.md
     - file: collections-workshops-and-courses.md
     - file: collections-et-cetera.md
-    # Hidden pages keep their address but are left out of the left bar.
+    # Not shown in the left bar: see NOT_IN_LEFT_BAR in nucleus-devnotes-filter-renderer.mjs.
+    # `hidden: true` would take these pages off the site, because Curvenote doesn't serve hidden pages.
     - file: devstudio.md
-      hidden: true
     - file: collections-devcell-node-chicago.md
-      hidden: true
     - file: collections-devcell-node-london.md
-      hidden: true
     - file: collections-ai-scientist.md
-      hidden: true
     - file: collections-core.md
-      hidden: true
     - file: collections-contrib.md
-      hidden: true
-    - file: contribute.md
-      hidden: true
     - file: graph.md
+    - file: contribute.md
       hidden: true
   plugins:
     - lorem.mjs
