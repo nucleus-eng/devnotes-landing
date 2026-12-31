@@ -1,12 +1,12 @@
 ---
 title: "Technology"
-description: "Modules, cytosols, cells, DNA parts, and protocols, with results or a working procedure."
+description: "Descriptions of synthetic cells and compositional biology"
 site:
   options:
     hide_outline: true
 ---
 
-Modules, cytosols, cells, DNA parts, and protocols, with results or a working procedure.
+Descriptions of synthetic cells and compositional biology
 
 :::{nucleus-devnotes-filter}
 :venue: bnext-devnotes
