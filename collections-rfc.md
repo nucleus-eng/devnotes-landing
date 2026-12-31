@@ -1,12 +1,12 @@
 ---
 title: "RFC"
-description: "Plans and open questions, shared before the results are in."
+description: "Plans, open questions, and suggested practices, shared early and open for comment."
 site:
   options:
     hide_outline: true
 ---
 
-Plans and open questions, shared before the results are in.
+Plans, open questions, and suggested practices, shared early and open for comment.
 
 :::{nucleus-devnotes-filter}
 :venue: bnext-devnotes
