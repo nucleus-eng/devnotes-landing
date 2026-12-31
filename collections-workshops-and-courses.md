@@ -1,5 +1,5 @@
 ---
-title: "Workshops + Courses"
+title: "Workshops and Courses"
 subtitle: "DevNotes from workshops and courses that build on and contribute back to Nucleus"
 # site:
 #   options:
