@@ -432,7 +432,7 @@ export default function ASTRenderer({ React }) {
   function LicenseNotice() {
     return h(
       'p',
-      { style: { margin: '0 0 1.5rem', maxWidth: '46rem', fontSize: '0.9rem', lineHeight: 1.55, opacity: 0.8 } },
+      { style: { margin: '2.5rem 0 0', maxWidth: '46rem', fontSize: '0.9rem', lineHeight: 1.55, opacity: 0.8 } },
       'Each DevNote is marked with its license, CC-BY or CERN-OHL-P. ',
       h(
         'a',
@@ -518,7 +518,6 @@ export default function ASTRenderer({ React }) {
       node.showFilters
         ? { className: 'not-prose', style: { gridColumn: 'body-start / page-end' } }
         : { className: 'not-prose col-screen-inset' },
-      node.showFilters && h(LicenseNotice),
       node.showFilters &&
         h(
           FilterChips,
@@ -550,6 +549,7 @@ export default function ASTRenderer({ React }) {
           ),
         ),
       ),
+      node.showFilters && h(LicenseNotice),
     );
   }
 
