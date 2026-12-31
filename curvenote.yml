@@ -14,23 +14,27 @@ project:
   toc:
     - file: index.md
     - file: all-devnotes.md
-    - title: Collections
-      children:
-        - file: collections-technology.md
-        - file: collections-workshops-and-courses.md
-        - file: collections-rfc.md
-        - file: collections-et-cetera.md
-    - title: Programs and places
-      children:
-        - file: devstudio.md
-        - file: collections-devcell-node-chicago.md
-        - file: collections-devcell-node-london.md
-        - file: collections-ai-scientist.md
-        - file: collections-core.md
-        - file: collections-contrib.md
+    - file: collections-technology.md
+    - file: collections-rfc.md
+    - file: collections-workshops-and-courses.md
+    - file: collections-et-cetera.md
+    # Hidden pages keep their address but are left out of the left bar.
+    - file: devstudio.md
+      hidden: true
+    - file: collections-devcell-node-chicago.md
+      hidden: true
+    - file: collections-devcell-node-london.md
+      hidden: true
+    - file: collections-ai-scientist.md
+      hidden: true
+    - file: collections-core.md
+      hidden: true
+    - file: collections-contrib.md
+      hidden: true
     - file: contribute.md
       hidden: true
     - file: graph.md
+      hidden: true
   plugins:
     - lorem.mjs
     - nucleus-badges.mjs

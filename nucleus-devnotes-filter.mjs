@@ -1,6 +1,6 @@
 const devnotesFilterDirective = {
   name: 'nucleus-devnotes-filter',
-  doc: 'A client-side filterable grid of devnotes, fetched from the venue works API, filtered by collection and tag.',
+  doc: 'A client-side filterable grid of devnotes, fetched from the venue works API, filtered by tag.',
   options: {
     venue: {
       type: String,
@@ -20,7 +20,7 @@ const devnotesFilterDirective = {
     },
     'show-filters': {
       type: Boolean,
-      doc: 'Whether to show the collection and tag filter chips. Defaults to true.',
+      doc: 'Whether to show the tag filter chips. Defaults to true.',
     },
   },
   run(data) {
@@ -39,7 +39,7 @@ const devnotesFilterDirective = {
 
 const devnotesNumbersDirective = {
   name: 'nucleus-devnotes-numbers',
-  doc: 'The devnotes in numbers: notes, contributors, institutions, and notes cited in the docs, counted from the venue as the page loads.',
+  doc: 'The devnotes in numbers: notes, contributors, labs and other groups, and notes cited in the docs, counted from the venue as the page loads.',
   options: {
     venue: {
       type: String,
