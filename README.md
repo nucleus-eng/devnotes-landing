@@ -17,9 +17,11 @@ content. Run it by hand to refresh the notes cached into the widget.
 curvenote start
 ```
 
-The pages are listed in the `toc` of `curvenote.yml`, which is also the left bar. A page marked
-`hidden: true` there keeps its address but is left out of the bar. The bar shows on pages that set
-`layout: app` in their front matter.
+The pages are listed in the `toc` of `curvenote.yml`, which is also the left bar. The bar shows on
+pages that set `layout: app` directly under `site:` in their front matter; under `options:` it has
+no effect. To keep a page's address but leave it out of the bar, add it to `NOT_IN_LEFT_BAR` in
+`nucleus-devnotes-filter-renderer.mjs`. Don't use `hidden: true` for that: Curvenote doesn't serve
+hidden pages, so their addresses give a 404.
 
 A DevNote is in one collection, which says what kind of note it is, and can have several tags,
 which say where, or in which program, it was made. Both are set on the note's submission in

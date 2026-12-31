@@ -4,9 +4,8 @@ subtitle: "DevNotes in progress"
 thumbnail: thumbnail-cells.png
 description: "Developer Notes from DevStudio 2026, still being updated."
 site:
-  options:
-    hide_outline: true
-    layout: app
+  hide_outline: true
+  layout: app
 ---
 
 :::{admonition} These DevNotes were produced during DevStudio (9/23/2026 - 10/11/2026) and are still being actively updated.

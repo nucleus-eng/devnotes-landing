@@ -2,9 +2,8 @@
 title: "Node: Chicago"
 subtitle: "Developer Notes from the Chicago Node"
 site:
-  options:
-    hide_outline: true
-    layout: app
+  hide_outline: true
+  layout: app
 ---
 
 :::{nucleus-devnotes-filter}
