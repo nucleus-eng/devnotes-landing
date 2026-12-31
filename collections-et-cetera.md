@@ -1,7 +1,7 @@
 ---
 title: "Et Cetera"
-subtitle: "Where collections are made"
-description: "Where collections are made"
+subtitle: "Where new categories are made"
+description: "Where new categories are made"
 site:
   hide_outline: true
   layout: app

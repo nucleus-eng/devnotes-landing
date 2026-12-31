@@ -1,7 +1,7 @@
 ---
 title: "Technology"
-subtitle: "Descriptions of synthetic cells and compositional biology"
-description: "Descriptions of synthetic cells and compositional biology"
+subtitle: "Results from the lab on synthetic cells and compositional biology"
+description: "Results from the lab on synthetic cells and compositional biology"
 site:
   hide_outline: true
   layout: app

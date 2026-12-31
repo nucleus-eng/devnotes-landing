@@ -1,7 +1,7 @@
 ---
 title: "RFC"
-subtitle: "Request for comment"
-description: "Request for comment"
+subtitle: "Requests for comment: plans and suggested practices that need discussion"
+description: "Requests for comment: plans and suggested practices that need discussion"
 site:
   hide_outline: true
   layout: app
