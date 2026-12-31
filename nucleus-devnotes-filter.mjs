@@ -39,7 +39,7 @@ const devnotesFilterDirective = {
 
 const devnotesNumbersDirective = {
   name: 'nucleus-devnotes-numbers',
-  doc: 'The devnotes in numbers: notes, contributors, institutions, and notes cited in the docs, counted from the venue as the page loads.',
+  doc: 'The devnotes in numbers: notes, contributors, labs and other groups, and notes cited in the docs, counted from the venue as the page loads.',
   options: {
     venue: {
       type: String,
