@@ -508,17 +508,33 @@ export default function ASTRenderer({ React }) {
     return new Set(names.filter((n) => n && !GROUP_AUTHOR.test(n)).map(personKey)).size;
   }
 
-  function countInstitutions(configs) {
+  /** "Kamat Lab, Northwestern University, Evanston, IL" → Kamat Lab. */
+  function labName(affiliation) {
+    return affiliation?.split(',').map((p) => p.trim()).find((p) => /\blab$/i.test(p));
+  }
+
+  // Each lab counts once. An institution counts only when none of its labs is named, as with
+  // a company or a research institute, so no one is counted twice.
+  function countGroups(configs) {
+    const labs = new Set();
+    const withLabs = new Set();
     const institutions = new Set();
     for (const config of configs) {
       const project = config.projects?.[0];
       const names = new Map((project?.affiliations || []).map((a) => [a.id, a.name]));
       for (const id of (project?.authors || []).flatMap((a) => a.affiliations || [])) {
-        const name = institutionName(names.get(id) || id);
-        if (name) institutions.add(fold(name));
+        const affiliation = names.get(id) || id;
+        const institution = institutionName(affiliation);
+        if (!institution) continue;
+        const lab = labName(affiliation);
+        institutions.add(fold(institution));
+        if (lab) {
+          labs.add(fold(`${lab}, ${institution}`));
+          withLabs.add(fold(institution));
+        }
       }
     }
-    return institutions.size;
+    return labs.size + [...institutions].filter((i) => !withLabs.has(i)).length;
   }
 
   const NUMBERS_CSS = `
@@ -541,7 +557,7 @@ export default function ASTRenderer({ React }) {
 
   function NucleusDevnotesNumbers({ node }) {
     const [works, setWorks] = useState(null);
-    const [institutions, setInstitutions] = useState(null);
+    const [groups, setGroups] = useState(null);
     const [failed, setFailed] = useState(false);
 
     useEffect(() => {
@@ -559,7 +575,7 @@ export default function ASTRenderer({ React }) {
           // Affiliations are only in each note's own config. If one can't be read, the
           // count stays a dash rather than showing a number that is too low.
           Promise.all(items.map((w) => getJson(w.links?.config)))
-            .then((configs) => current && setInstitutions(countInstitutions(configs)))
+            .then((configs) => current && setGroups(countGroups(configs)))
             .catch(() => {});
         })
         .catch(() => current && setFailed(true));
@@ -573,7 +589,7 @@ export default function ASTRenderer({ React }) {
     const numbers = [
       [works?.length, 'DevNotes on building and testing synthetic cells'],
       [works && countPeople(works), 'contributors from across the synthetic cell community'],
-      [institutions, 'universities, companies, and research institutes contributing'],
+      [groups, 'labs, companies, and research institutes contributing'],
       [works?.filter((w) => DOCS_INTEGRATION[w.id]).length, 'DevNotes cited in the Nucleus Docs, with designs licensed to make and use'],
     ];
     return h(
