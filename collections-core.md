@@ -5,11 +5,8 @@ site:
     hide_outline: true
 ---
 
-:::{cn:articles}
+:::{nucleus-devnotes-filter}
 :venue: bnext-devnotes
-:collection: nucleus-core
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 18
+:limit: 200
+:tag: nucleus-core
 :::

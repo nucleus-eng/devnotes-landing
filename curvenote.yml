@@ -14,15 +14,22 @@ project:
   toc:
     - file: index.md
     - file: all-devnotes.md
-    - file: collections-core.md
-    - file: collections-devcell-node-chicago.md
-    - file: collections-devcell-node-london.md
-    - file: collections-contrib.md
-    - file: collections-workshops-and-courses.md
-    - file: collections-ai-scientist.md
+    - title: Collections
+      children:
+        - file: collections-technology.md
+        - file: collections-workshops-and-courses.md
+        - file: collections-rfc.md
+        - file: collections-et-cetera.md
+    - title: Programs and places
+      children:
+        - file: devstudio.md
+        - file: collections-devcell-node-chicago.md
+        - file: collections-devcell-node-london.md
+        - file: collections-ai-scientist.md
+        - file: collections-core.md
+        - file: collections-contrib.md
     - file: contribute.md
       hidden: true
-    - file: devstudio.md
     - file: graph.md
   plugins:
     - lorem.mjs

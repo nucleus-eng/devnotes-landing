@@ -1,16 +1,13 @@
 ---
 title: "Workshops and Courses"
-subtitle: "DevNotes from workshops and courses that build on and contribute back to Nucleus"
+subtitle: "Work done for or at an event or workshop"
 # site:
 #   options:
 #     hide_outline: true
 ---
 
-:::{cn:articles}
+:::{nucleus-devnotes-filter}
 :venue: bnext-devnotes
+:limit: 200
 :collection: workshops-and-courses
-:show-thumbnails: true
-:show-date: true
-:show-kind: true
-:limit: 15
 :::
