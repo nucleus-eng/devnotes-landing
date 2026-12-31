@@ -126,6 +126,9 @@ export default function ASTRenderer({ React }) {
     color: '#ffffff',
   };
 
+  // The open menu is drawn by the browser: fixed colors keep it readable in dark mode.
+  const MENU_OPTION_STYLE = { color: '#111827', background: '#ffffff' };
+
   // Maps a work's `id` to the nucleus-docs pages that cite it, built by grepping
   // nucleus-eng/nucleus-docs for https://devnotes.nucleus.engineering/articles/<id-or-slug>
   // links and matching those against the public works API (by id or slug).
@@ -374,8 +377,32 @@ export default function ASTRenderer({ React }) {
     return [...counts.values()].sort((a, b) => a.title.localeCompare(b.title));
   }
 
+  // Read from each note's own date and license, so there is nothing to tag by hand.
+  const yearOf = (w) => (w.date_published || w.date || '').slice(0, 4);
+
+  /** A menu of the values these works have, each with its number of works. */
+  function FilterMenu({ label, values, selected, onSelect }) {
+    const counts = new Map();
+    values.filter(Boolean).forEach((v) => counts.set(v, (counts.get(v) || 0) + 1));
+    if (selected && !counts.has(selected)) counts.set(selected, 0);
+    if (counts.size < 2 && !selected) return null;
+    return h(
+      'select',
+      {
+        'aria-label': `Filter by ${label.toLowerCase()}`,
+        value: selected ?? '',
+        onChange: (e) => onSelect(e.target.value || null),
+        style: selected ? activeChipStyle : chipBaseStyle,
+      },
+      h('option', { value: '', style: MENU_OPTION_STYLE }, `${label}: any`),
+      [...counts.keys()]
+        .sort((a, b) => b.localeCompare(a))
+        .map((v) => h('option', { key: v, value: v, style: MENU_OPTION_STYLE }, `${v} (${counts.get(v)})`)),
+    );
+  }
+
   /** One row of filter chips. Pressing the chosen one again clears it. */
-  function FilterChips({ label, all, options, selected, onSelect }) {
+  function FilterChips({ label, all, options, selected, onSelect, children }) {
     return h(
       'div',
       {
@@ -383,8 +410,9 @@ export default function ASTRenderer({ React }) {
         'aria-label': `Filter by ${label.toLowerCase()}`,
         style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' },
       },
-      h('span', { style: { fontSize: '0.85rem', opacity: 0.7, marginRight: '0.25rem' } }, label),
-      [{ name: null, title: 'All', count: all }, ...options].map((o) =>
+      options.length > 0 &&
+        h('span', { style: { fontSize: '0.85rem', opacity: 0.7, marginRight: '0.25rem' } }, label),
+      (options.length ? [{ name: null, title: 'All', count: all }, ...options] : []).map((o) =>
         h(
           'button',
           {
@@ -396,6 +424,7 @@ export default function ASTRenderer({ React }) {
           `${o.title} (${o.count})`,
         ),
       ),
+      children,
     );
   }
 
@@ -403,6 +432,8 @@ export default function ASTRenderer({ React }) {
     const [works, setWorks] = useState(null);
     const [error, setError] = useState(null);
     const [tag, setTag] = useState(null);
+    const [year, setYear] = useState(null);
+    const [license, setLicense] = useState(null);
     const [licenses, setLicenses] = useState({});
 
     useEffect(() => {
@@ -449,8 +480,21 @@ export default function ASTRenderer({ React }) {
       return h('p', { style: { opacity: 0.7 } }, 'No DevNotes here yet.');
     }
 
-    const tags = countTags(works).filter((t) => t.name !== node.tag && !HIDDEN_TAGS.has(t.name));
-    const filtered = tag ? works.filter((w) => hasTag(w, tag)) : works;
+    // Each filter counts what the other two leave.
+    const matching = (skip) =>
+      works.filter(
+        (w) =>
+          (skip === 'tag' || !tag || hasTag(w, tag)) &&
+          (skip === 'year' || !year || yearOf(w) === year) &&
+          (skip === 'license' || !license || licenses[w.id] === license),
+      );
+    const filtered = matching();
+    const forTags = matching('tag');
+    // A chosen tag keeps its chip even when the other filters leave it empty.
+    const tags = countTags(works)
+      .filter((t) => t.name !== node.tag && !HIDDEN_TAGS.has(t.name))
+      .map((t) => ({ ...t, count: forTags.filter((w) => hasTag(w, t.name)).length }))
+      .filter((t) => t.count > 0 || t.name === tag);
 
     // A page with filters is a listing: line it up with the page title. Without them it is the
     // front page's grid, which spans the screen.
@@ -460,8 +504,17 @@ export default function ASTRenderer({ React }) {
         ? { className: 'not-prose', style: { gridColumn: 'body-start / page-end' } }
         : { className: 'not-prose col-screen-inset' },
       node.showFilters &&
-        tags.length > 0 &&
-        h(FilterChips, { label: 'Tags', all: works.length, options: tags, selected: tag, onSelect: setTag }),
+        h(
+          FilterChips,
+          { label: 'Tags', all: forTags.length, options: tags, selected: tag, onSelect: setTag },
+          h(FilterMenu, {
+            label: 'License',
+            values: matching('license').map((w) => licenses[w.id]),
+            selected: license,
+            onSelect: setLicense,
+          }),
+          h(FilterMenu, { label: 'Year', values: matching('year').map(yearOf), selected: year, onSelect: setYear }),
+        ),
       h(
         'div',
         {
@@ -472,6 +525,7 @@ export default function ASTRenderer({ React }) {
             gap: '1.5rem',
           },
         },
+        !filtered.length && h('p', { style: { opacity: 0.7 } }, 'No DevNotes match these filters.'),
         filtered.map((w) =>
           h(
             'div',
