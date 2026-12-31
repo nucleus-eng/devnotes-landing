@@ -428,17 +428,16 @@ export default function ASTRenderer({ React }) {
     );
   }
 
-  /** What the license on each card covers. It restates the License page in the Nucleus Docs. */
+  /** Points to the License page in the Nucleus Docs, which explains the licenses in context. */
   function LicenseNotice() {
     return h(
       'p',
       { style: { margin: '0 0 1.5rem', maxWidth: '46rem', fontSize: '0.9rem', lineHeight: 1.55, opacity: 0.8 } },
-      h('strong', {}, 'Each DevNote is marked with its license.'),
-      ' CC-BY covers sharing and adapting the description, and grants no patent rights. CERN-OHL-P also covers making and using the design. Neither covers patents held by others. ',
+      'Each DevNote is marked with its license, CC-BY or CERN-OHL-P. ',
       h(
         'a',
         { href: 'https://docs.nucleus.engineering/about/license/', style: { textDecoration: 'underline' } },
-        'How licensing works',
+        'See what each license covers, and what it doesn’t.',
       ),
     );
   }
