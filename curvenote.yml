@@ -19,7 +19,7 @@ project:
         - file: collections-technology.md
         - file: collections-workshops-and-courses.md
         - file: collections-rfc.md
-        - file: collections-field-notes.md
+        - file: collections-et-cetera.md
     - title: Programs and places
       children:
         - file: devstudio.md
