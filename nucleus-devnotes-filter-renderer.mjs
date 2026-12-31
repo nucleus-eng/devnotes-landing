@@ -428,6 +428,21 @@ export default function ASTRenderer({ React }) {
     );
   }
 
+  /** What the license on each card covers. It restates the License page in the Nucleus Docs. */
+  function LicenseNotice() {
+    return h(
+      'p',
+      { style: { margin: '0 0 1.5rem', maxWidth: '46rem', fontSize: '0.9rem', lineHeight: 1.55, opacity: 0.8 } },
+      h('strong', {}, 'Each DevNote is marked with its license.'),
+      ' CC-BY covers sharing and adapting the description, and grants no patent rights. CERN-OHL-P also covers making and using the design. Neither covers patents held by others. ',
+      h(
+        'a',
+        { href: 'https://docs.nucleus.engineering/about/license/', style: { textDecoration: 'underline' } },
+        'How licensing works',
+      ),
+    );
+  }
+
   function NucleusDevnotesFilter({ node }) {
     const [works, setWorks] = useState(null);
     const [error, setError] = useState(null);
@@ -504,6 +519,7 @@ export default function ASTRenderer({ React }) {
       node.showFilters
         ? { className: 'not-prose', style: { gridColumn: 'body-start / page-end' } }
         : { className: 'not-prose col-screen-inset' },
+      node.showFilters && h(LicenseNotice),
       node.showFilters &&
         h(
           FilterChips,
