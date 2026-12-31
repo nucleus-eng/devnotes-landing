@@ -17,7 +17,9 @@ content. Run it by hand to refresh the notes cached into the widget.
 curvenote start
 ```
 
-The pages are listed in the `toc` of `curvenote.yml`.
+The pages are listed in the `toc` of `curvenote.yml`, which is also the left bar. A page marked
+`hidden: true` there keeps its address but is left out of the bar. The bar shows on pages that set
+`layout: app` in their front matter.
 
 A DevNote is in one collection, which says what kind of note it is, and can have several tags,
 which say where, or in which program, it was made. Both are set on the note's submission in

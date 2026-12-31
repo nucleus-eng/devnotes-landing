@@ -3,6 +3,7 @@ title: "Core Developer Notes"
 site:
   options:
     hide_outline: true
+    layout: app
 ---
 
 :::{nucleus-devnotes-filter}

@@ -1,12 +1,12 @@
 ---
 title: "Technology"
+subtitle: "Descriptions of synthetic cells and compositional biology"
 description: "Descriptions of synthetic cells and compositional biology"
 site:
   options:
     hide_outline: true
+    layout: app
 ---
-
-Descriptions of synthetic cells and compositional biology
 
 :::{nucleus-devnotes-filter}
 :venue: bnext-devnotes

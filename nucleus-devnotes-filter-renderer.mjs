@@ -4,6 +4,8 @@ export default function ASTRenderer({ React }) {
   const ACCENT = '#006837';
   const NEUTRAL = '#595959';
   const HIDDEN_COLLECTIONS = new Set(['staging']);
+  // Tags whose page is hidden: their notes are listed, but the filter row doesn't offer them.
+  const HIDDEN_TAGS = new Set(['ai-scientist']);
 
   // Devnotes under Node: Chicago and Node: London that were filed as living plans for work
   // to come, meant to be updated as results arrived, but never were; the real results for
@@ -346,12 +348,12 @@ export default function ASTRenderer({ React }) {
   const inCollection = (work, name) => work.collection?.name === name || work.collection?.slug === name;
   const hasTag = (work, name) => (work.submission_tags || []).some((t) => t.name === name);
 
-  /** The collections or tags on these works, each with its number of works, by title. */
-  function countBy(works, entriesOf) {
+  /** The tags on these works, each with its number of works, by title. */
+  function countTags(works) {
     const counts = new Map();
     works.forEach((w) =>
-      entriesOf(w).forEach(({ name, title }) => {
-        const entry = counts.get(name) || { name, title, count: 0 };
+      (w.submission_tags || []).forEach(({ name, label }) => {
+        const entry = counts.get(name) || { name, title: label, count: 0 };
         entry.count += 1;
         counts.set(name, entry);
       }),
@@ -359,15 +361,16 @@ export default function ASTRenderer({ React }) {
     return [...counts.values()].sort((a, b) => a.title.localeCompare(b.title));
   }
 
-  const collectionEntries = ({ collection: c }) =>
-    c?.slug && !c.slug.endsWith('-pinned') ? [{ name: c.name || c.slug, title: c.content?.title || c.slug }] : [];
-  const tagEntries = (w) => (w.submission_tags || []).map((t) => ({ name: t.name, title: t.label }));
-
   /** One row of filter chips. Pressing the chosen one again clears it. */
   function FilterChips({ label, all, options, selected, onSelect }) {
     return h(
       'div',
-      { role: 'group', 'aria-label': label, style: { display: 'flex', flexWrap: 'wrap', gap: '0.5rem' } },
+      {
+        role: 'group',
+        'aria-label': `Filter by ${label.toLowerCase()}`,
+        style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' },
+      },
+      h('span', { style: { fontSize: '0.85rem', opacity: 0.7, marginRight: '0.25rem' } }, label),
       [{ name: null, title: 'All', count: all }, ...options].map((o) =>
         h(
           'button',
@@ -386,7 +389,6 @@ export default function ASTRenderer({ React }) {
   function NucleusDevnotesFilter({ node }) {
     const [works, setWorks] = useState(null);
     const [error, setError] = useState(null);
-    const [collection, setCollection] = useState(null);
     const [tag, setTag] = useState(null);
     const [licenses, setLicenses] = useState({});
 
@@ -434,45 +436,26 @@ export default function ASTRenderer({ React }) {
       return h('p', { style: { opacity: 0.7 } }, 'No DevNotes here yet.');
     }
 
-    // Each row counts what the other row's choice leaves, so a chip never leads to an empty page.
-    const inChosenCollection = collection ? works.filter((w) => inCollection(w, collection)) : works;
-    const withChosenTag = tag ? works.filter((w) => hasTag(w, tag)) : works;
-    const collections = countBy(withChosenTag, collectionEntries);
-    const tags = countBy(inChosenCollection, tagEntries).filter((t) => t.name !== node.tag);
-    const filtered = inChosenCollection.filter((w) => !tag || hasTag(w, tag));
-    const showCollections = !node.collection && (collection || collections.length > 1);
+    const tags = countTags(works).filter((t) => t.name !== node.tag && !HIDDEN_TAGS.has(t.name));
+    const filtered = tag ? works.filter((w) => hasTag(w, tag)) : works;
 
+    // A page with filters is a listing: line it up with the page title. Without them it is the
+    // front page's grid, which spans the screen.
     return h(
       'div',
-      { className: 'not-prose col-screen-inset' },
+      node.showFilters
+        ? { className: 'not-prose', style: { gridColumn: 'body-start / page-end' } }
+        : { className: 'not-prose col-screen-inset' },
       node.showFilters &&
-        h(
-          'div',
-          { style: { display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' } },
-          showCollections &&
-            h(FilterChips, {
-              label: 'Filter by collection',
-              all: withChosenTag.length,
-              options: collections,
-              selected: collection,
-              onSelect: setCollection,
-            }),
-          tags.length > 0 &&
-            h(FilterChips, {
-              label: 'Filter by tag',
-              all: inChosenCollection.length,
-              options: tags,
-              selected: tag,
-              onSelect: setTag,
-            }),
-        ),
+        tags.length > 0 &&
+        h(FilterChips, { label: 'Tags', all: works.length, options: tags, selected: tag, onSelect: setTag }),
       h(
         'div',
         {
           style: {
             display: 'flex',
             flexWrap: 'wrap',
-            justifyContent: 'center',
+            justifyContent: node.showFilters ? 'flex-start' : 'center',
             gap: '1.5rem',
           },
         },

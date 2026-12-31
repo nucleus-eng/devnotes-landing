@@ -1,6 +1,6 @@
 const devnotesFilterDirective = {
   name: 'nucleus-devnotes-filter',
-  doc: 'A client-side filterable grid of devnotes, fetched from the venue works API, filtered by collection and tag.',
+  doc: 'A client-side filterable grid of devnotes, fetched from the venue works API, filtered by tag.',
   options: {
     venue: {
       type: String,
@@ -20,7 +20,7 @@ const devnotesFilterDirective = {
     },
     'show-filters': {
       type: Boolean,
-      doc: 'Whether to show the collection and tag filter chips. Defaults to true.',
+      doc: 'Whether to show the tag filter chips. Defaults to true.',
     },
   },
   run(data) {
