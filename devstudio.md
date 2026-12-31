@@ -1,17 +1,12 @@
 ---
 title: "DevStudio 2026"
-subtitle: "DevNotes in progress"
+subtitle: "September 23 to October 11, 2026"
 thumbnail: thumbnail-cells.png
-description: "Developer Notes from DevStudio 2026, still being updated."
+description: "Developer Notes from DevStudio 2026, September 23 to October 11."
 site:
   hide_outline: true
   layout: app
 ---
-
-:::{admonition} These DevNotes were produced during DevStudio (9/23/2026 - 10/11/2026) and are still being actively updated.
-:class: warning
-:icon: false
-:::
 
 :::{nucleus-devnotes-filter}
 :venue: bnext-devnotes

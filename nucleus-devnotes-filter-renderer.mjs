@@ -490,9 +490,10 @@ export default function ASTRenderer({ React }) {
       );
     const filtered = matching();
     const forTags = matching('tag');
-    // A chosen tag keeps its chip even when the other filters leave it empty.
+    // A tag on every note here wouldn't filter anything. A chosen tag keeps its chip even when
+    // the other filters leave it empty.
     const tags = countTags(works)
-      .filter((t) => t.name !== node.tag && !HIDDEN_TAGS.has(t.name))
+      .filter((t) => t.name !== node.tag && !HIDDEN_TAGS.has(t.name) && t.count < works.length)
       .map((t) => ({ ...t, count: forTags.filter((w) => hasTag(w, t.name)).length }))
       .filter((t) => t.count > 0 || t.name === tag);
 
