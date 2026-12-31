@@ -26,7 +26,8 @@ hidden pages, so their addresses give a 404.
 A DevNote is in one collection, which says what kind of note it is, and can have several tags,
 which say where, or in which program, it was made. Both are set on the note's submission in
 Curvenote, not in this repository. The `nucleus-devnotes-filter` directive lists the notes in
-one collection (`:collection: rfc`) or with one tag (`:tag: chicago-node`).
+one collection (`:collection: rfc`) or with one tag (`:tag: chicago-node`). Its
+License and Year menus read each note's own metadata, so they need no tags.
 
 ## Contact
 

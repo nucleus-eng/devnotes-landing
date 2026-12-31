@@ -1,5 +1,5 @@
 ---
-title: "Core Developer Notes"
+title: "b.next"
 site:
   hide_outline: true
   layout: app
@@ -8,5 +8,5 @@ site:
 :::{nucleus-devnotes-filter}
 :venue: bnext-devnotes
 :limit: 200
-:tag: nucleus-core
+:tag: b-next
 :::
