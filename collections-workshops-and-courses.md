@@ -1,6 +1,7 @@
 ---
 title: "Workshops and Courses"
-subtitle: "Work done for or at an event or workshop"
+subtitle: "Work done at workshops and courses"
+description: "Work done at workshops and courses"
 site:
   hide_outline: true
   layout: app
